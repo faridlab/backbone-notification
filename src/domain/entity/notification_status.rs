@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "notification_status", rename_all = "snake_case")]
 pub enum NotificationStatus {
+    #[default]
     Pending,
     Sent,
     Delivered,
@@ -41,13 +40,7 @@ impl FromStr for NotificationStatus {
             "undelivered" => Ok(Self::Undelivered),
             "failed" => Ok(Self::Failed),
             "skipped" => Ok(Self::Skipped),
-            _ => Err(format!("Unknown NotificationStatus variant: {}", s)),
+            _ => Err(format!("Unknown NotificationStatus variant: {s}")),
         }
-    }
-}
-
-impl Default for NotificationStatus {
-    fn default() -> Self {
-        Self::Pending
     }
 }

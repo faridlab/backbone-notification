@@ -1,21 +1,29 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::FromRow;
 use uuid::Uuid;
 
+use super::AuditMetadata;
 use super::NotifChannel;
 use super::NotificationTemplateStatus;
-use super::AuditMetadata;
 
-/// Strongly-typed ID for NotificationTemplate
+/// Strongly-typed ID for `NotificationTemplate`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct NotificationTemplateId(pub Uuid);
 
 impl NotificationTemplateId {
-    pub fn new(id: Uuid) -> Self { Self(id) }
-    pub fn generate() -> Self { Self(Uuid::new_v4()) }
-    pub fn into_inner(self) -> Uuid { self.0 }
+    #[must_use]
+    pub fn new(id: Uuid) -> Self {
+        Self(id)
+    }
+    #[must_use]
+    pub fn generate() -> Self {
+        Self(Uuid::new_v4())
+    }
+    #[must_use]
+    pub fn into_inner(self) -> Uuid {
+        self.0
+    }
 }
 
 impl std::fmt::Display for NotificationTemplateId {
@@ -32,23 +40,31 @@ impl std::str::FromStr for NotificationTemplateId {
 }
 
 impl From<Uuid> for NotificationTemplateId {
-    fn from(id: Uuid) -> Self { Self(id) }
+    fn from(id: Uuid) -> Self {
+        Self(id)
+    }
 }
 
 impl From<NotificationTemplateId> for Uuid {
-    fn from(id: NotificationTemplateId) -> Self { id.0 }
+    fn from(id: NotificationTemplateId) -> Self {
+        id.0
+    }
 }
 
 impl AsRef<Uuid> for NotificationTemplateId {
-    fn as_ref(&self) -> &Uuid { &self.0 }
+    fn as_ref(&self) -> &Uuid {
+        &self.0
+    }
 }
 
 impl std::ops::Deref for NotificationTemplateId {
     type Target = Uuid;
-    fn deref(&self) -> &Self::Target { &self.0 }
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NotificationTemplate {
     pub id: Uuid,
     pub event_type: String,
@@ -58,18 +74,25 @@ pub struct NotificationTemplate {
     pub body_template: String,
     pub status: NotificationTemplateStatus,
     #[serde(default)]
-    #[sqlx(json)]
     pub metadata: AuditMetadata,
 }
 
 impl NotificationTemplate {
-    /// Create a builder for NotificationTemplate
+    /// Create a builder for `NotificationTemplate`
+    #[must_use]
     pub fn builder() -> NotificationTemplateBuilder {
         <NotificationTemplateBuilder as Default>::default()
     }
 
-    /// Create a new NotificationTemplate with required fields
-    pub fn new(event_type: String, channel: NotifChannel, name: String, body_template: String, status: NotificationTemplateStatus) -> Self {
+    /// Create a new `NotificationTemplate` with required fields
+    #[must_use]
+    pub fn new(
+        event_type: String,
+        channel: NotifChannel,
+        name: String,
+        body_template: String,
+        status: NotificationTemplateStatus,
+    ) -> Self {
         Self {
             id: Uuid::new_v4(),
             event_type,
@@ -83,66 +106,77 @@ impl NotificationTemplate {
     }
 
     /// Get the entity's unique identifier
+    #[must_use]
     pub fn id(&self) -> &Uuid {
         &self.id
     }
 
     /// Get a strongly-typed ID for this entity
+    #[must_use]
     pub fn typed_id(&self) -> NotificationTemplateId {
         NotificationTemplateId(self.id)
     }
 
     /// Get when this entity was created
+    #[must_use]
     pub fn created_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.created_at.as_ref()
     }
 
     /// Get when this entity was last updated
+    #[must_use]
     pub fn updated_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.updated_at.as_ref()
     }
 
     /// Check if this entity is soft deleted
+    #[must_use]
     pub fn is_deleted(&self) -> bool {
         self.metadata.deleted_at.is_some()
     }
 
     /// Check if this entity is active (not deleted)
+    #[must_use]
     pub fn is_active(&self) -> bool {
         self.metadata.deleted_at.is_none()
     }
 
     /// Get when this entity was deleted
+    #[must_use]
     pub fn deleted_at(&self) -> Option<&DateTime<Utc>> {
         self.metadata.deleted_at.as_ref()
     }
 
     /// Get who created this entity
+    #[must_use]
     pub fn created_by(&self) -> Option<&Uuid> {
         self.metadata.created_by.as_ref()
     }
 
     /// Get who last updated this entity
+    #[must_use]
     pub fn updated_by(&self) -> Option<&Uuid> {
         self.metadata.updated_by.as_ref()
     }
 
     /// Get who deleted this entity
+    #[must_use]
     pub fn deleted_by(&self) -> Option<&Uuid> {
         self.metadata.deleted_by.as_ref()
     }
 
     /// Get the current status
+    #[must_use]
     pub fn status(&self) -> &NotificationTemplateStatus {
         &self.status
     }
-
 
     // ==========================================================
     // Fluent Setters (with_* for optional fields)
     // ==========================================================
 
-    /// Set the subject_template field (chainable)
+    /// Set the `subject_template` field (chainable)
+    #[must_use]
     pub fn with_subject_template(mut self, value: String) -> Self {
         self.subject_template = Some(value);
         self
@@ -157,28 +191,39 @@ impl NotificationTemplate {
         for (key, value) in fields {
             match key.as_str() {
                 "event_type" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.event_type = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.event_type = v;
+                    }
                 }
                 "channel" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.channel = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.channel = v;
+                    }
                 }
                 "name" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.name = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.name = v;
+                    }
                 }
                 "subject_template" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.subject_template = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.subject_template = v;
+                    }
                 }
                 "body_template" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.body_template = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.body_template = v;
+                    }
                 }
                 "status" => {
-                    if let Ok(v) = serde_json::from_value(value) { self.status = v; }
+                    if let Ok(v) = serde_json::from_value(value) {
+                        self.status = v;
+                    }
                 }
                 _ => {} // ignore unknown fields
             }
         }
     }
-
 }
 
 impl super::Entity for NotificationTemplate {
@@ -198,8 +243,8 @@ impl backbone_core::PersistentEntity for NotificationTemplate {
         self.id.to_string()
     }
     fn set_entity_id(&mut self, id: String) {
-        if let Ok(uuid) = uuid::Uuid::parse_str(&id) {
-            self.id = uuid;
+        if let Ok(key) = uuid::Uuid::parse_str(&id) {
+            self.id = key;
         }
     }
     fn created_at(&self) -> Option<chrono::DateTime<chrono::Utc>> {
@@ -227,7 +272,10 @@ impl backbone_orm::EntityRepoMeta for NotificationTemplate {
         let mut m = std::collections::HashMap::new();
         m.insert("id".to_string(), "uuid".to_string());
         m.insert("channel".to_string(), "notif_channel".to_string());
-        m.insert("status".to_string(), "notification_template_status".to_string());
+        m.insert(
+            "status".to_string(),
+            "notification_template_status".to_string(),
+        );
         m
     }
     fn search_fields() -> &'static [&'static str] {
@@ -235,10 +283,10 @@ impl backbone_orm::EntityRepoMeta for NotificationTemplate {
     }
 }
 
-/// Builder for NotificationTemplate entity
+/// Builder for the `NotificationTemplate` entity
 ///
-/// Provides a fluent API for constructing NotificationTemplate instances.
-/// System fields (id, metadata, timestamps) are auto-initialized.
+/// Provides a fluent API for constructing `NotificationTemplate` instances.
+/// System fields (`id`, `metadata`, timestamps) are auto-initialized.
 #[derive(Debug, Clone, Default)]
 pub struct NotificationTemplateBuilder {
     event_type: Option<String>,
@@ -250,49 +298,61 @@ pub struct NotificationTemplateBuilder {
 }
 
 impl NotificationTemplateBuilder {
-    /// Set the event_type field (required)
+    /// Set the `event_type` field (required)
+    #[must_use]
     pub fn event_type(mut self, value: String) -> Self {
         self.event_type = Some(value);
         self
     }
 
-    /// Set the channel field (default: `NotifChannel::default()`)
+    /// Set the `channel` field (default: `NotifChannel::default()`)
+    #[must_use]
     pub fn channel(mut self, value: NotifChannel) -> Self {
         self.channel = Some(value);
         self
     }
 
-    /// Set the name field (required)
+    /// Set the `name` field (required)
+    #[must_use]
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
 
-    /// Set the subject_template field (optional)
+    /// Set the `subject_template` field (optional)
+    #[must_use]
     pub fn subject_template(mut self, value: String) -> Self {
         self.subject_template = Some(value);
         self
     }
 
-    /// Set the body_template field (required)
+    /// Set the `body_template` field (required)
+    #[must_use]
     pub fn body_template(mut self, value: String) -> Self {
         self.body_template = Some(value);
         self
     }
 
-    /// Set the status field (default: `NotificationTemplateStatus::default()`)
+    /// Set the `status` field (default: `NotificationTemplateStatus::default()`)
+    #[must_use]
     pub fn status(mut self, value: NotificationTemplateStatus) -> Self {
         self.status = Some(value);
         self
     }
 
-    /// Build the NotificationTemplate entity
+    /// Build the `NotificationTemplate` entity
     ///
-    /// Returns Err if any required field without a default is missing.
+    /// # Errors
+    ///
+    /// Returns `Err` if any required field without a default is missing.
     pub fn build(self) -> Result<NotificationTemplate, String> {
-        let event_type = self.event_type.ok_or_else(|| "event_type is required".to_string())?;
+        let event_type = self
+            .event_type
+            .ok_or_else(|| "event_type is required".to_string())?;
         let name = self.name.ok_or_else(|| "name is required".to_string())?;
-        let body_template = self.body_template.ok_or_else(|| "body_template is required".to_string())?;
+        let body_template = self
+            .body_template
+            .ok_or_else(|| "body_template is required".to_string())?;
 
         Ok(NotificationTemplate {
             id: Uuid::new_v4(),
