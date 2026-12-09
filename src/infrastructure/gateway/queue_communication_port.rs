@@ -75,7 +75,17 @@ impl CommunicationPort for QueueCommunicationPort {
             "sms" => {
                 // Tie the sms row to the notification it serves — the
                 // idempotency key IS the notification id.
-                let notification_id = req.idempotency_key.parse().ok();
+                // A key that is not a UUID still sends, untied, but says so.
+                let notification_id = req
+                    .idempotency_key
+                    .parse::<uuid::Uuid>()
+                    .inspect_err(|err| {
+                        tracing::warn!(
+                            error = %err,
+                            "sms idempotency key is not a notification id; the sms row is not tied to it"
+                        );
+                    })
+                    .ok();
                 let (sms_id, _uuid) = self
                     .sms
                     .enqueue(
