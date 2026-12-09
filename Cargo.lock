@@ -871,9 +871,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-auth"
-version = "3.18.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c442dd138a98349e44a3e1b105df2967b8647f48c825775be0a01c856caf32f0"
+checksum = "3e0ee3897f95d1e1e6ff54452ae51b241ffec17e499cd925bc2ad485b29b488f"
 dependencies = [
  "anyhow",
  "argon2",
@@ -896,9 +896,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-communication"
-version = "0.6.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a33797409c2dd3488760d00b140f74d9b9e71b738494d147e5446e7396853bb9"
+checksum = "e747fcc008ba1cf9714adf8052963e54257091e4b9ceffc601aa01967ebfb59d"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -932,9 +932,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-core"
-version = "3.18.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aee8963cda60b46ef3ceb7c524bae3055b1a6dd3b41531f4f2fc67641b2a9831"
+checksum = "2671f134d14bad31904052e14f83fb46fc886dddde475f6096d86518c0fd9b6d"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -966,9 +966,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-jobs"
-version = "3.1.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "399017599f773416385c4ba808231b87ead2e79144e8259a9810c3567d07b0ae"
+checksum = "95977ec222b8409cff71f5ed565d44faf2d375bd5b53a0a15c54ed27b557b906"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -995,9 +995,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-mail"
-version = "0.12.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f48e07be83dc4e345fd9f4557e73f9af4187706967fa097dcd39cb221e3f264"
+checksum = "3102cd12882e56601bf1449448b7b7d07646ca14f0e3f34116d6b5d37d9e03b1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1038,9 +1038,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-messaging"
-version = "3.18.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f4478aa69f046d8d8d356e5f30027a60e267ac6b559586b6be0fe63d77b2f04d"
+checksum = "d6f9059cb2f9d746db8617e77468bea5221135ffec435059da7286a749bba0e0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1054,7 +1054,7 @@ dependencies = [
 
 [[package]]
 name = "backbone-notification"
-version = "0.14.0"
+version = "0.15.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1099,9 +1099,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-orm"
-version = "3.18.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b67138897a1a7957865ad427b9e1311331ef566e142b4f13da15702fe079d5f"
+checksum = "668a35f9b5678ba876ddb7e80c196f1aed799a9f9be86afd46b2e0fe067ee832"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1119,9 +1119,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-outbox"
-version = "3.18.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce2a4a02370e617978fac59b7677757919198071d9bd0b110a775ecca6ce203b"
+checksum = "8dd14843eef6a30631eaa1c66f0df8656c5148a90f3b1d68395919ec902750f0"
 dependencies = [
  "backbone-orm",
  "chrono",
@@ -1135,9 +1135,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-queue"
-version = "3.1.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dcb6ac7d488ce2921d42502d6c67321b370d99c1f7ba81d797b128228d2b195b"
+checksum = "2165c0c2b637d712c055fa4d0a5e3931cd3c06e4cf9d0ecb6b2371ebd5a17bae"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1162,9 +1162,9 @@ dependencies = [
 
 [[package]]
 name = "backbone-rate-limit"
-version = "3.1.0"
+version = "3.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bfa3065c70eee8d50834db4b1f44f08b378e0c25b9ea2610a14baba9549fe2a2"
+checksum = "1009019aae92170842302ad5909d2fb8b8eb8893dc992a32e807b21fbd493f63"
 dependencies = [
  "anyhow",
  "async-trait",

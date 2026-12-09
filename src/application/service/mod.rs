@@ -10,26 +10,29 @@ pub use error::{ServiceError, ServiceResult};
 pub mod notification_service;
 pub mod notification_template_service;
 
-
-pub use notification_service::NotificationService;
-pub use notification_template_service::NotificationTemplateService;
 pub use notification_service::NotificationRowRules;
+pub use notification_service::NotificationService;
 pub use notification_template_service::NotificationTemplateRowRules;
+pub use notification_template_service::NotificationTemplateService;
 
 /// A `NotificationService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_notification_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::NotificationRepository>,
 ) -> NotificationService {
-    NotificationService::with_repository(repository).with_guard(std::sync::Arc::new(NotificationRowRules))
+    NotificationService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(NotificationRowRules))
 }
 
 /// A `NotificationTemplateService` over `repository` with its write guard attached: the way to build it, so its writes are
 /// served only with the rules the schema declares.
+#[must_use]
 pub fn build_notification_template_service(
     repository: std::sync::Arc<crate::infrastructure::persistence::NotificationTemplateRepository>,
 ) -> NotificationTemplateService {
-    NotificationTemplateService::with_repository(repository).with_guard(std::sync::Arc::new(NotificationTemplateRowRules))
+    NotificationTemplateService::with_repository(repository)
+        .with_guard(std::sync::Arc::new(NotificationTemplateRowRules))
 }
 
 // This directory's extension (hand-written; ADR-0031).

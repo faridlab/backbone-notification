@@ -1,14 +1,13 @@
 use serde::{Deserialize, Serialize};
-use sqlx::Type;
 use std::str::FromStr;
 #[cfg(feature = "openapi")]
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "openapi", derive(ToSchema))]
 #[serde(rename_all = "snake_case")]
-#[sqlx(type_name = "notif_channel", rename_all = "snake_case")]
 pub enum NotifChannel {
+    #[default]
     Whatsapp,
     Email,
     Sms,
@@ -32,13 +31,7 @@ impl FromStr for NotifChannel {
             "whatsapp" => Ok(Self::Whatsapp),
             "email" => Ok(Self::Email),
             "sms" => Ok(Self::Sms),
-            _ => Err(format!("Unknown NotifChannel variant: {}", s)),
+            _ => Err(format!("Unknown NotifChannel variant: {s}")),
         }
-    }
-}
-
-impl Default for NotifChannel {
-    fn default() -> Self {
-        Self::Whatsapp
     }
 }
