@@ -10,6 +10,9 @@ exclude = [".claude/", ".github/", "graphify-out/"]
 [lib]
 path = "src/lib.rs"
 
+[lints.rust]
+unsafe_code = "forbid"
+
 [dependencies]
 backbone-outbox = { version = " 3.18.0", features = ["multi_tenant"] }
 # Backbone Framework CORE dependencies
